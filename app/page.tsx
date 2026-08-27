@@ -1,13 +1,14 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from './context/LocationContext';
-import { countries, GROUP_ORDER, countriesByGroup } from './data/countries';
+import { GROUP_ORDER, countriesByGroup } from './data/countries';
 
 export default function Home() {
   const { setRegion } = useLocation();
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     try {
@@ -46,8 +47,19 @@ export default function Home() {
   }, []);
 
   const handleSelection = (code: string) => {
+    setIsLoading(true);
     setRegion(code);
-    window.location.href = '/home/';
+    
+    setTimeout(() => {
+      window.location.href = '/home/';
+    }, 400);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent, code: string) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleSelection(code);
+    }
   };
 
   const fadeVariants = {
@@ -70,6 +82,27 @@ export default function Home() {
       exit="exit"
       variants={fadeVariants}
     >
+      <AnimatePresence>
+        {isLoading && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-white z-50 flex items-center justify-center"
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="text-center"
+            >
+              <div className="text-sm font-bold tracking-widest text-black uppercase">
+                Loading...
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <div className="flex flex-col md:flex-row justify-center items-center text-title">
         <h1 className="title flex flex-col md:flex-row items-center">
           <span className="title">THIS</span>
@@ -111,14 +144,17 @@ export default function Home() {
                   {group}
                 </p>
                 {groupCountries.map((country) => (
-                  <button
+                  <motion.button
                     key={country.code}
                     onClick={() => handleSelection(country.code)}
+                    onKeyDown={(e) => handleKeyDown(e, country.code)}
                     className="link-location text-left whitespace-nowrap"
                     type="button"
+                    whileHover={{ x: 2 }}
+                    tabIndex={0}
                   >
                     {country.label}
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             );
