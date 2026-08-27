@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Marquee from '../components/Marquee';
 import Header from '../components/Header';
-import VideoHero from '../components/VideoHero';
+import LandingHero from '../components/LandingHero';
 import Script from 'next/script';
 import { motion } from 'framer-motion';
 import { useLocation } from '../context/LocationContext';
@@ -12,7 +12,7 @@ import menuItemsEs from '../data/es-menu';
 import menuItemsEn from '../data/en-menu';
 import { getEshopBase } from '../data/countries';
 
-const ProductCarousel = dynamic(() => import('../components/ProductCarousel'), { ssr: false });
+// const ProductCarousel = dynamic(() => import('../components/ProductCarousel'), { ssr: false });
 const Footer = dynamic(() => import('../components/Footer'), { ssr: false });
 const PopupModal = dynamic(() => import('../components/PopupModal'), { ssr: false });
 
@@ -84,16 +84,12 @@ const Home: React.FC = () => {
         exit="exit"
       >
         <Marquee marqueeText={marqueeText} />
-        <div className="flex h-[100vh] min-h-0 w-full flex-col shrink-0">
-          <Header />
-          <div className="min-h-0 flex min-w-0 flex-1 flex-col">
-            <VideoHero />
-          </div>
-        </div>
+        <Header />
+        <LandingHero />
         <h1 className='bg-white text-black text-xs text-center font-bold p-4 my-4'>
           Original ready-to-wear designed in Buenos Aires. Made in Argentina
         </h1>
-        <ProductCarousel />
+        {/* <ProductCarousel /> */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
