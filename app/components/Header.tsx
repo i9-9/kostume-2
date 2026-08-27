@@ -1,11 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useLocation } from "../context/LocationContext";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { MenuItemProps } from "../home/page";
 import { motion, AnimatePresence } from "framer-motion";
-import { useLocation } from "../context/LocationContext";
 import menuItemsEs from '../data/es-menu';
 import menuItemsEn from '../data/en-menu';
 import { countries, GROUP_ORDER, countriesByGroup, countryByCode, getEshopBase } from '../data/countries';
@@ -101,12 +100,6 @@ const LocationToggle: React.FC<{ className?: string }> = ({ className = "" }) =>
 const Header: React.FC = () => {
   const [nav, setNav] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
-  const [submenuVisible, setSubmenuVisible] = useState(false);
-  const menuItemRefs = useRef<{ [key: string]: HTMLLIElement | null }>({});
-  const [clickedOnce, setClickedOnce] = useState<string | null>(null);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const submenuRef = useRef<HTMLDivElement | null>(null);
-  const router = useRouter();
   const { region, language } = useLocation();
   const menu = language === "es" ? menuItemsEs : menuItemsEn;
   const link = getEshopBase(region);
@@ -122,73 +115,17 @@ const Header: React.FC = () => {
     };
   }, [nav]);
 
-  const handleNav = () => setNav(!nav);
-
-  const handleMouseEnter = (label: string) => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setActiveMenu(label);
-    setSubmenuVisible(true);
-  };
-
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      if (!isMouseOverSubmenu()) {
-        setSubmenuVisible(false);
-        setActiveMenu(null);
-      }
-    }, 100);
-  };
-
-  const isMouseOverSubmenu = () => {
-    return document.querySelector(':hover') === submenuRef.current;
-  };
-
-  const handleSubmenuMouseEnter = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setSubmenuVisible(true);
-  };
-
-  const handleSubmenuMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      setSubmenuVisible(false);
-      setActiveMenu(null);
-    }, 50);
-  };
-
   useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
+    if (!nav) setActiveMenu(null);
+  }, [nav]);
+
+  const handleNav = () => setNav(!nav);
 
   const handleSubmenuToggle = (e: React.MouseEvent, item: MenuItemProps) => {
     e.preventDefault();
     e.stopPropagation();
-    
-    if (activeMenu === item.label) {
-      if (clickedOnce === item.label) {
-        setClickedOnce(null);
-        router.push(`${link}/${item.href}`);
-      } else {
-        setClickedOnce(item.label);
-      }
-    } else {
-      setActiveMenu(item.label);
-      setClickedOnce(null);
-    }
+    setActiveMenu((current) => (current === item.label ? null : item.label));
   };
-
-  const links = menu.find((item) => item.label === activeMenu)?.links || [];
-  const currentSubcategories =
-    menu.find((item) => item.label === activeMenu)?.subcategories || [];
 
   const menuItemVariants = {
     hidden: { opacity: 0, y: 5 },
@@ -202,19 +139,6 @@ const Header: React.FC = () => {
       }
     }),
     exit: { opacity: 0, y: 5, transition: { duration: 0.2 } }
-  };
-
-  const dropdownItemVariants = {
-    hidden: { opacity: 0, x: -3 },
-    visible: (i: number) => ({
-      opacity: 1,
-      x: 0,
-      transition: {
-        delay: 0.05 + i * 0.03,
-        duration: 0.2,
-        ease: "easeOut"
-      }
-    })
   };
 
   const containerVariants = {
@@ -253,7 +177,7 @@ const Header: React.FC = () => {
   };
 
   return (
-    <div className="max-w-full z-50 items-center px-4 ease-in duration-300 py-5 lg:py-2 h-fit bg-white flex font-semibold justify-between text-extraxs relative">
+    <div className="relative z-50 flex h-fit max-w-full items-center justify-between bg-white px-4 py-5 font-semibold text-extraxs duration-300 ease-in lg:py-2">
       <div className="flex lg:hidden items-center justify-between w-full relative">
         <motion.div 
           onClick={() => setNav(!nav)}
@@ -315,19 +239,14 @@ const Header: React.FC = () => {
         <LocationToggle />
       </div>
 
-      <motion.div
-        className="lg:hidden fixed top-0 left-0 w-full h-full bg-white z-20 overflow-hidden"
-        initial={{ height: 0, opacity: 0 }}
-        animate={{
-          height: nav ? "100vh" : 0,
-          opacity: nav ? 1 : 0
-        }}
-        transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
-        style={{ pointerEvents: nav ? 'auto' : 'none' }}
+      <div
+        className={`fixed inset-0 z-20 overflow-y-auto bg-white transition-opacity duration-300 lg:hidden ${
+          nav ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
+        }`}
       >
-        <nav className="h-full w-full" aria-label="Menú principal">
+        <nav className="h-auto min-h-full w-full pb-28" aria-label="Menú principal">
         <motion.ul 
-          className="flex flex-col h-full w-full pt-20"
+          className="flex flex-col w-full pt-20"
           variants={containerVariants}
           initial="hidden"
           animate={nav ? "visible" : "hidden"}
@@ -388,6 +307,16 @@ const Header: React.FC = () => {
                           initial="hidden"
                           animate="visible"
                         >
+                          <motion.li
+                            className="py-2"
+                            initial={{ opacity: 0, x: -15 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.1, duration: 0.3, ease: "easeOut" }}
+                          >
+                            <Link onClick={handleNav} href={`${link}/${item.href}`}>
+                              {item.label}
+                            </Link>
+                          </motion.li>
                           {item.subcategories.map((sub, subIndex) => (
                             <motion.li 
                               key={subIndex} 
@@ -451,7 +380,7 @@ const Header: React.FC = () => {
             <LocationToggle className="w-full justify-center" />
           </div>
         )}
-      </motion.div>
+      </div>
 
       <nav className="hidden lg:flex lg:items-center lg:flex-grow font-bold lg:justify-center relative w-full h-fit left-0 lg:absolute" aria-label="Menú principal">
         <motion.ul 
@@ -468,9 +397,12 @@ const Header: React.FC = () => {
             }
           }}
         >
-          {menu.map((item, index) => (
+          {menu.map((item, index) => {
+            const hasSubmenu = Boolean(item.subcategories && item.subcategories.length > 0);
+
+            return (
             <motion.li
-              key={index}
+              key={item.label}
               custom={index}
               variants={{
                 hidden: { opacity: 0 },
@@ -482,61 +414,31 @@ const Header: React.FC = () => {
                   }
                 }
               }}
-              className={`font-bold relative px-4 py-2 ${item.label === "TEMPORARY REDIRECT" ? "text-[#0afd02]" : ""}`}
-              onMouseEnter={() => handleMouseEnter(item.label)}
-              onMouseLeave={handleMouseLeave}
-              ref={(el) => (menuItemRefs.current[item.label] = el)}
+              className={`group relative px-4 py-2 font-bold hover:text-[#999999] ${item.label === "TEMPORARY REDIRECT" ? "text-[#0afd02]" : ""}`}
               style={item.label === "TEMPORARY REDIRECT" ? { color: "#0afd02" } : {}}
-              whileHover={item.label === "TEMPORARY REDIRECT" ? 
-                { color: "rgb(10, 253, 2, 0.8)" } : 
-                { color: "#999999" }
-              }
-              transition={{ duration: 0.3 }}
             >
-              <Link href={`${link}/${item.href}`}>{item.label}</Link>
-              {currentSubcategories.length > 0 && activeMenu === item.label && submenuVisible && (
-                <motion.div
-                  ref={submenuRef}
-                  className="absolute top-full left-0 bg-white border border-black/20 p-4 flex flex-col items-start text-[10px] z-50 min-w-max shadow-lg"
-                  onMouseEnter={handleSubmenuMouseEnter}
-                  onMouseLeave={handleSubmenuMouseLeave}
-                  initial={{ y: -5, opacity: 0, scaleY: 0.95 }}
-                  animate={{ y: 0, opacity: 1, scaleY: 1 }}
-                  exit={{ y: -5, opacity: 0, scaleY: 0.95 }}
-                  transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1.0] }}
-                  style={{
-                    marginTop: "-2px",
-                    width: "auto",
-                    transformOrigin: "top center"
-                  }}
-                >
-                  <motion.ul 
-                    className="flex flex-col space-y-2 w-full"
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                  >
-                    {currentSubcategories.map((sub: string, subIndex: number) => (
-                      <motion.li 
-                        key={subIndex}
-                        custom={subIndex}
-                        variants={dropdownItemVariants}
-                        whileHover={{ x: 5 }}
-                        transition={{ duration: 0.2 }}
-                      >
+              <Link href={`${link}/${item.href}`} className="relative z-[1] block">
+                {item.label}
+              </Link>
+              {hasSubmenu && (
+                <div className="invisible absolute left-0 top-full z-[60] min-w-[160px] pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <ul className="flex flex-col space-y-2 border border-black/20 bg-white p-4 text-[10px] font-normal shadow-lg">
+                    {item.subcategories.map((sub: string, subIndex: number) => (
+                      <li key={sub}>
                         <Link
-                          href={`${link}/${menu.find(item => item.label === activeMenu)?.href}/${links[subIndex]}`}
-                          className="text-black text-left font-normal hover:underline"
+                          href={`${link}/${item.href}/${item.links[subIndex]}`}
+                          className="block text-left text-black hover:underline"
                         >
                           {sub}
                         </Link>
-                      </motion.li>
+                      </li>
                     ))}
-                  </motion.ul>
-                </motion.div>
+                  </ul>
+                </div>
               )}
             </motion.li>
-          ))}
+            );
+          })}
         </motion.ul>
       </nav>
     </div>
