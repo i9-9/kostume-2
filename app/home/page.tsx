@@ -86,9 +86,6 @@ const Home: React.FC = () => {
         <Marquee marqueeText={marqueeText} />
         <Header />
         <LandingHero />
-        <h1 className='bg-white text-black text-xs text-center font-bold p-4 my-4'>
-          Original ready-to-wear designed in Buenos Aires. Made in Argentina
-        </h1>
         {/* <ProductCarousel /> */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
