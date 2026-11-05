@@ -1,4 +1,9 @@
-export const LANDING_HREF = "https://eshop.kostumeweb.net/ar/52ss27";
+import { getEshopBase } from "./countries";
+
+export const LANDING_COLLECTION = "52ss27";
+
+export const landingHref = (region: string) =>
+  `${getEshopBase(region)}/${LANDING_COLLECTION}`;
 
 export const landingWide = {
   title: "THIS IS KOSTÜME feat. Camila Peralta",
