@@ -3,9 +3,12 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { LANDING_HREF, landingCards, landingWide } from "../data/landing";
+import { landingCards, landingHref, landingWide } from "../data/landing";
+import { useLocation } from "../context/LocationContext";
 
 const LandingHero = () => {
+  const { region } = useLocation();
+  const href = landingHref(region);
 
   return (
     <motion.section
@@ -16,7 +19,7 @@ const LandingHero = () => {
       transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
     >
       <a
-        href={LANDING_HREF}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         className="relative block overflow-hidden"
@@ -50,7 +53,7 @@ const LandingHero = () => {
         {landingCards.map((card) => (
           <a
             key={card.title}
-            href={LANDING_HREF}
+            href={href}
             target="_blank"
             rel="noopener noreferrer"
             className="relative block overflow-hidden"
