@@ -161,6 +161,16 @@ export default function Home() {
           })}
         </div>
       </motion.div>
+
+      <motion.footer
+        className="mt-16 text-center text-[8px] tracking-widest text-black/60 uppercase"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.5, duration: 0.5 }}
+      >
+        <p>© {new Date().getFullYear()} KOSTÜME — DRESSLINE S.R.L. · CUIT 30-71526017-0</p>
+        <p>BUENOS AIRES, ARGENTINA</p>
+      </motion.footer>
     </motion.main>
   );
 }

@@ -174,7 +174,8 @@ const Footer = ({ region = 'ar', language = 'es' }: FooterProps) => {
             }
           }}
         />
-        © KOSTÜME {new Date().getFullYear()}
+        <p>© {new Date().getFullYear()} KOSTÜME — DRESSLINE S.R.L. · CUIT 30-71526017-0</p>
+        <p>BUENOS AIRES, ARGENTINA</p>
       </motion.div>
     </motion.div>
   )
