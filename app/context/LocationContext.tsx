@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { getLang, countryByCode } from "../data/countries";
 import { detectCountry, isBot } from "../lib/geo";
+import { regionFromUrl, saveManualRegion } from "../lib/region-param";
 
 type Language = "es" | "en";
 
@@ -20,6 +21,8 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (typeof window === "undefined") return;
 
     let hasStored = false;
+    const fromUrl = regionFromUrl();
+    if (fromUrl) saveManualRegion(fromUrl);
     try {
       const stored = localStorage.getItem("region");
       if (stored && countryByCode[stored]) {

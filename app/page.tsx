@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect } from 'react';
 import { countryByCode } from './data/countries';
 import { detectCountry, isBot } from './lib/geo';
+import { regionFromUrl, saveManualRegion } from './lib/region-param';
 
 // La home ya no muestra el selector de país: lo detecta por ubicación y entra
 // a /home/. El selector anterior quedó en app/components/CountrySelectorSplash.tsx
@@ -11,6 +12,9 @@ import { detectCountry, isBot } from './lib/geo';
 export default function Home() {
   useEffect(() => {
     const go = () => window.location.replace('/home/');
+
+    const fromUrl = regionFromUrl();
+    if (fromUrl) saveManualRegion(fromUrl);
 
     let stored: string | null = null;
     try {
