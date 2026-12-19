@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useLocation } from "../context/LocationContext";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { MenuItemProps } from "../home/page";
+import MobileMenu from "./MobileMenu";
 import { motion, AnimatePresence } from "framer-motion";
 import menuItemsEs from '../data/es-menu';
 import menuItemsEn from '../data/en-menu';
@@ -239,148 +240,7 @@ const Header: React.FC = () => {
         <LocationToggle />
       </div>
 
-      <div
-        className={`fixed inset-0 z-20 overflow-y-auto bg-white transition-opacity duration-300 lg:hidden ${
-          nav ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
-        }`}
-      >
-        <nav className="h-auto min-h-full w-full pb-28" aria-label="Menú principal">
-        <motion.ul 
-          className="flex flex-col w-full pt-20"
-          variants={containerVariants}
-          initial="hidden"
-          animate={nav ? "visible" : "hidden"}
-        >
-          {menu.map((item, index) => (
-            <motion.li
-              key={index}
-              custom={index}
-              variants={menuItemVariants}
-              className={`relative mx-4 py-4 ${item.label === "TEMPORARY REDIRECT" ? "text-[#0afd02]" : "text-black"}`}
-            >
-              {index === 0 && (
-                <motion.div
-                  className="absolute top-0 left-0 h-[0.5px] bg-black/20"
-                  variants={topLineVariants}
-                  initial="hidden"
-                  animate={nav ? "visible" : "hidden"}
-                />
-              )}
-
-              {item.subcategories && item.subcategories.length > 0 ? (
-                <>
-                  <div 
-                    className="cursor-pointer"
-                    onClick={(e) => handleSubmenuToggle(e, item)}
-                  >
-                    <motion.div
-                      className="flex justify-between"
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ 
-                        delay: index * 0.15,
-                        duration: 0.6,
-                        ease: "easeOut"
-                      }}
-                    >
-                      <p className="self-center">{item.label}</p>
-                      <motion.div
-                        animate={{ rotate: activeMenu === item.label ? 90 : 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                      >
-                        <MdOutlineKeyboardArrowRight color={item.label === "TEMPORARY REDIRECT" ? "#0afd02" : "black"} size={20} />
-                      </motion.div>
-                    </motion.div>
-                  </div>
-                  <AnimatePresence>
-                    {activeMenu === item.label && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1.0] }}
-                        className="overflow-hidden font-normal"
-                      >
-                        <motion.ul 
-                          className="pl-4 mt-2"
-                          variants={containerVariants}
-                          initial="hidden"
-                          animate="visible"
-                        >
-                          <motion.li
-                            className="py-2"
-                            initial={{ opacity: 0, x: -15 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.1, duration: 0.3, ease: "easeOut" }}
-                          >
-                            <Link onClick={handleNav} href={`${link}/${item.href}`}>
-                              {item.label}
-                            </Link>
-                          </motion.li>
-                          {item.subcategories.map((sub, subIndex) => (
-                            <motion.li 
-                              key={subIndex} 
-                              className="py-2"
-                              initial={{ opacity: 0, x: -15 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ 
-                                delay: 0.1 + subIndex * 0.05,
-                                duration: 0.3,
-                                ease: "easeOut"
-                              }}
-                            >
-                              <Link
-                                onClick={handleNav}
-                                href={`${link}/${item.href}/${item.links[subIndex]}`}
-                              >
-                                {sub}
-                              </Link>
-                            </motion.li>
-                          ))}
-                        </motion.ul>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </>
-              ) : (
-                <motion.div
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ 
-                    delay: index * 0.15,
-                    duration: 0.6,
-                    ease: "easeOut"
-                  }}
-                >
-                  <Link 
-                    onClick={handleNav} 
-                    href={`${link}/${item.href}`}
-                  >
-                    <div className="flex justify-between">
-                      <p className="self-center">{item.label}</p>
-                      <MdOutlineKeyboardArrowRight color={item.label === "TEMPORARY REDIRECT" ? "#0afd02" : "black"} size={20} />
-                    </div>
-                  </Link>
-                </motion.div>
-              )}
-
-              <motion.div
-                className="absolute bottom-0 left-0 h-[0.5px] bg-black/20"
-                custom={index}
-                variants={lineVariants}
-                initial="hidden"
-                animate={nav ? "visible" : "hidden"}
-              />
-            </motion.li>
-          ))}
-        </motion.ul>
-        </nav>
-        {nav && (
-          <div className="absolute bottom-12 w-full flex justify-center px-8">
-            <LocationToggle className="w-full justify-center" />
-          </div>
-        )}
-      </div>
+      <MobileMenu open={nav} menu={menu} link={link} onNavigate={handleNav} />
 
       <nav className="hidden lg:flex lg:items-center lg:flex-grow font-bold lg:justify-center relative w-full h-fit left-0 lg:absolute" aria-label="Menú principal">
         <motion.ul 

@@ -17,7 +17,18 @@ export const landingWide = {
     width: 1182,
     height: 1716,
   },
-} as const;
+};
+
+// Promo de diciembre (6 cuotas sin interés, 19 al 31/12): solo Argentina.
+// El resto de los países ve la imagen principal de siempre.
+const landingWidePromoAr = {
+  ...landingWide,
+  desktop: { src: "/img/dic26/wide-desktop.webp", width: 1920, height: 1274 },
+  mobile: { src: "/img/dic26/wide-mobile.webp", width: 1182, height: 1714 },
+};
+
+export const getLandingWide = (region: string) =>
+  region === "ar" ? landingWidePromoAr : landingWide;
 
 export const landingCards = [
   {

@@ -28,6 +28,11 @@ const marqueeByLang: Record<string, string> = {
   en: 'WORLDWIDE SHIPPING · ',
 };
 
+// Promo solo para Argentina; el resto de los países sigue con el texto por idioma
+const marqueeByRegion: Record<string, string> = {
+  ar: '6 CUOTAS SIN INTERÉS HASTA EL 31 DE DICIEMBRE - 15% OFF POR TRANSFERENCIA BANCARIA · ',
+};
+
 const Home: React.FC = () => {
   const { region, language } = useLocation();
   const [showPopup, setShowPopup] = useState(false);
@@ -41,7 +46,7 @@ const Home: React.FC = () => {
   }, []);
 
   const externalLink = getEshopBase(region);
-  const marqueeText = marqueeByLang[language] ?? marqueeByLang.en;
+  const marqueeText = marqueeByRegion[region] ?? marqueeByLang[language] ?? marqueeByLang.en;
   const menu = language === 'es' ? menuItemsEs : menuItemsEn;
 
   const pageVariants = {
