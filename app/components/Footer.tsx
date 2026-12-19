@@ -12,10 +12,27 @@ interface LinkItem {
   text: string;
 }
 
+export interface SectionExtra {
+  lines: string[];
+  link: LinkItem;
+}
+
 export interface SectionProps {
   title: string;
   links: LinkItem[];
+  extra?: SectionExtra;
 }
+
+export const SectionExtraBlock = ({ extra }: { extra: SectionExtra }) => (
+  <div className="flex flex-col gap-y-1 mt-3">
+    <p className="font-bold uppercase">
+      {extra.lines.map((line, i) => <span key={i} className="block">{line}</span>)}
+    </p>
+    <a href={extra.link.href} className="underline normal-case hover:text-gray-400 transition-colors duration-300">
+      {extra.link.text}
+    </a>
+  </div>
+);
 
 interface FooterProps {
   region?: string;
@@ -102,7 +119,7 @@ const Footer = ({ region = 'ar', language = 'es' }: FooterProps) => {
                   }
                 }}
               >
-                <Section title={item.title} links={item.links} index={index} />
+                <Section title={item.title} links={item.links} extra={item.extra} index={index} />
               </motion.div>
             ))}
           </div>
@@ -142,7 +159,7 @@ const Footer = ({ region = 'ar', language = 'es' }: FooterProps) => {
                 }
               }}
             >
-              <SectionAccordion title={item.title} links={item.links}/>
+              <SectionAccordion title={item.title} links={item.links} extra={item.extra}/>
             </motion.div>
           ))}
         </div>
@@ -181,7 +198,7 @@ const Footer = ({ region = 'ar', language = 'es' }: FooterProps) => {
   )
 }
 
-const Section: React.FC<SectionProps & { index: number }> = ({ title, links, index }) => {
+const Section: React.FC<SectionProps & { index: number }> = ({ title, links, extra, index }) => {
   const itemVariants = {
     hidden: { opacity: 0, y: 10 },
     visible: (i: number) => ({
@@ -212,6 +229,11 @@ const Section: React.FC<SectionProps & { index: number }> = ({ title, links, ind
           </Link>
         </motion.div>
       ))}
+      {extra && (
+        <motion.div custom={links.length} variants={itemVariants}>
+          <SectionExtraBlock extra={extra} />
+        </motion.div>
+      )}
     </div>
   );
 };

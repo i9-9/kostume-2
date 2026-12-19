@@ -1,12 +1,12 @@
 'use client'
 
 import React, { useState, useRef, useEffect } from 'react'
-import { SectionProps } from './Footer';
+import { SectionProps, SectionExtraBlock } from './Footer';
 import { IoIosArrowDown } from 'react-icons/io';
 import Link from 'next/link';
 import { motion, AnimatePresence, useInView, useAnimation } from 'framer-motion';
 
-const SectionAccordion: React.FC<SectionProps> = ({ title, links }) => {
+const SectionAccordion: React.FC<SectionProps> = ({ title, links, extra }) => {
     const [accordionOpen, setAccordionOpen] = useState(false);
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, amount: 0.1 });
@@ -113,6 +113,11 @@ const SectionAccordion: React.FC<SectionProps> = ({ title, links }) => {
                                     </Link>
                                 </motion.div>
                             ))}
+                            {extra && (
+                                <motion.div custom={links.length} variants={linkVariants}>
+                                    <SectionExtraBlock extra={extra} />
+                                </motion.div>
+                            )}
                         </motion.div>
                     </motion.div>
                 )}

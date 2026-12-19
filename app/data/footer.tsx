@@ -9,6 +9,8 @@ export interface FooterLinkInput {
 interface FooterSectionInput {
   title: string;
   links: FooterLinkInput[];
+  // Bloque extra debajo de los links (título en negrita + un link subrayado)
+  extra?: { lines: string[]; link: { href: string; text: string } };
 }
 
 const footer: FooterSectionInput[] = [
@@ -46,7 +48,11 @@ const footer: FooterSectionInput[] = [
       links: [
         { href: 'https://maps.app.goo.gl/Va5Tjw4gF4NMDg3g7 ', text: 'HONDURAS 4771, PALERMO' },
         { href: 'https://wa.me/5491167671108', text: '+54 9 11 5350 5298' }
-      ]
+      ],
+      extra: {
+        lines: ['International wholesale', 'represented by Boon Paris'],
+        link: { href: 'mailto:sales@boonparis.com', text: 'sales@boonparis.com' }
+      }
     }  
   ];
   
