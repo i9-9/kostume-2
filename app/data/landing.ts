@@ -8,14 +8,14 @@ export const landingHref = (region: string) =>
 export const landingWide = {
   title: "THIS IS KOSTÜME feat. Camila Peralta",
   desktop: {
-    src: "/img/camila/wide-desktop.webp",
+    src: "/img/dic26/wide-desktop.webp",
     width: 1920,
-    height: 1269,
+    height: 1274,
   },
   mobile: {
-    src: "/img/camila/wide-mobile.webp",
+    src: "/img/dic26/wide-mobile.webp",
     width: 1182,
-    height: 1716,
+    height: 1714,
   },
 } as const;
 
