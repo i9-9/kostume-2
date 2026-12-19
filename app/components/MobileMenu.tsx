@@ -50,7 +50,8 @@ const MobileMenu: React.FC<Props> = ({ open, menu, link, onNavigate }) => {
       }`}
     >
       <style>{`@keyframes kmnav-in { from { opacity: 0; transform: translate3d(-8px,0,0); } to { opacity: 1; transform: none; } }`}</style>
-      <nav className="min-h-full w-full pb-16 pt-16 text-black" aria-label="Menú principal">
+      {/* 78px: la línea queda a la misma distancia del logo que la marquesina (≈22px arriba y abajo), como en el eshop */}
+      <nav className="min-h-full w-full pb-16 pt-[78px] text-black" aria-label="Menú principal">
         <ul className={`mx-4 border-t-[0.5px] border-black/20`}>
           {menu.map((item, index) => {
             const hasSub = item.subcategories && item.subcategories.length > 0;
