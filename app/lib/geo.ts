@@ -3,10 +3,12 @@ import { countryByCode } from '../data/countries';
 // Detección automática del país del visitante.
 // 1) Geo-IP vía api.country.is (gratis, sin clave, CORS abierto).
 // 2) Si falla o tarda, se adivina por la zona horaria del navegador.
-// Devuelve un código de app/data/countries.ts o null si no es un país del sitio.
+// Devuelve un código de app/data/countries.ts, o null si no se pudo detectar.
 
 const TIMEOUT_MS = 2500;
 const CACHE_KEY = 'geoCountry';
+// Visitantes de países que no están en la lista van a la tienda en inglés de EE.UU.
+const INTERNATIONAL_FALLBACK = 'us';
 
 const TIMEZONE_TO_COUNTRY: Record<string, string> = {
   'America/Buenos_Aires': 'ar',
@@ -81,8 +83,9 @@ const fromGeoIp = async (): Promise<string | null | undefined> => {
     const res = await fetch('https://api.country.is/', { signal: controller.signal });
     if (!res.ok) return undefined;
     const data = await res.json();
-    // País detectado pero fuera de la lista del sitio: null (no adivinar otro).
-    return typeof data?.country === 'string' ? normalize(data.country) : undefined;
+    // País detectado pero fuera de la lista del sitio: tienda internacional.
+    if (typeof data?.country !== 'string') return undefined;
+    return normalize(data.country) ?? INTERNATIONAL_FALLBACK;
   } catch {
     return undefined; // falló o tardó: usar respaldo
   } finally {
