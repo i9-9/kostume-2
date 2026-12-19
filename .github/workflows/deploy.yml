@@ -1,0 +1,71 @@
+# Deploy automático de la landing (www.kostumeweb.net)
+#
+# - Corre solo cuando entra un cambio a main (merge de un PR o push).
+# - También se puede correr a mano: pestaña Actions → "Deploy landing" → Run workflow.
+#   Con "prueba" tildado muestra qué subiría y qué borraría, sin tocar el servidor.
+# - Sync incremental: sube solo los archivos que cambiaron desde el último deploy
+#   (no borra el sitio antes, así que no hay minutos caído).
+#
+# Secretos (Settings → Secrets and variables → Actions):
+#   LANDING_FTP_USER, LANDING_FTP_PASSWORD
+
+name: Deploy landing
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Prueba: mostrar qué cambiaría sin subir nada"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-landing
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build (out/)
+        run: npm run build
+
+      - name: Subir por FTP solo lo que cambió
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: kostumeweb.net
+          username: ${{ secrets.LANDING_FTP_USER }}
+          password: ${{ secrets.LANDING_FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ./out/
+          server-dir: public_html/
+          dry-run: ${{ inputs.prueba == true }}
+          log-level: standard
+          timeout: 120000
+
+      - name: Chequear que el sitio responda
+        if: ${{ inputs.prueba != true }}
+        run: |
+          for url in https://www.kostumeweb.net/ https://www.kostumeweb.net/home/; do
+            ok=""
+            for i in 1 2 3; do
+              code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 30 "$url" || true)
+              echo "$url → $code"
+              if [ "$code" = "200" ]; then ok=1; break; fi
+              sleep 10
+            done
+            if [ -z "$ok" ]; then echo "::error::$url no responde 200"; exit 1; fi
+          done
