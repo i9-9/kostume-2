@@ -3,12 +3,13 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { landingCards, landingHref, landingWide } from "../data/landing";
+import { landingCards, landingHref, getLandingWide } from "../data/landing";
 import { useLocation } from "../context/LocationContext";
 
 const LandingHero = () => {
-  const { region } = useLocation();
+  const { region, ready } = useLocation();
   const href = landingHref(region);
+  const landingWide = getLandingWide(region);
 
   return (
     <motion.section
@@ -22,7 +23,7 @@ const LandingHero = () => {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="relative block overflow-hidden"
+        className={`relative block overflow-hidden transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
         aria-label={landingWide.title}
       >
         <Image

@@ -9,6 +9,8 @@ interface LocationContextProps {
   region: string;
   language: Language;
   setRegion: (code: string) => void;
+  // true cuando ya se sabe el país (guardado, de la URL o detectado); evita mostrar el de Argentina por defecto un instante
+  ready: boolean;
 }
 
 const LocationContext = createContext<LocationContextProps | undefined>(undefined);
@@ -16,6 +18,7 @@ const LocationContext = createContext<LocationContextProps | undefined>(undefine
 export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [region, setRegionState] = useState<string>("ar");
   const [language, setLanguage] = useState<Language>("es");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -29,6 +32,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         hasStored = true;
         setRegionState(stored);
         setLanguage(getLang(stored));
+        setReady(true);
       }
     } catch (error) {
       console.warn("localStorage not available:", error);
@@ -39,15 +43,25 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     let cancelled = false;
     if (!hasStored && !isBot()) {
       detectCountry().then((code) => {
-        if (cancelled || !code) return;
+        if (cancelled) return;
+        if (!code) {
+          setReady(true);
+          return;
+        }
         try {
-          if (localStorage.getItem("region")) return;
+          if (localStorage.getItem("region")) {
+            setReady(true);
+            return;
+          }
           localStorage.setItem("region", code);
           localStorage.setItem("regionSource", "auto");
         } catch {}
         setRegionState(code);
         setLanguage(getLang(code));
+        setReady(true);
       });
+    } else if (!hasStored) {
+      setReady(true);
     }
 
     const onStorage = (e: StorageEvent) => {
@@ -67,6 +81,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (!countryByCode[code]) return;
     setRegionState(code);
     setLanguage(getLang(code));
+    setReady(true);
 
     if (typeof window !== "undefined") {
       try {
@@ -79,7 +94,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   return (
-    <LocationContext.Provider value={{ region, language, setRegion }}>
+    <LocationContext.Provider value={{ region, language, setRegion, ready }}>
       {children}
     </LocationContext.Provider>
   );
