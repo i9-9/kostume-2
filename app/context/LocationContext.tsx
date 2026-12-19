@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { getLang, countryByCode } from "../data/countries";
+import { detectCountry, isBot } from "../lib/geo";
 
 type Language = "es" | "en";
 
@@ -18,14 +19,32 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    let hasStored = false;
     try {
       const stored = localStorage.getItem("region");
       if (stored && countryByCode[stored]) {
+        hasStored = true;
         setRegionState(stored);
         setLanguage(getLang(stored));
       }
     } catch (error) {
       console.warn("localStorage not available:", error);
+    }
+
+    // Primera visita sin país elegido: detectarlo por ubicación.
+    // Una elección manual (o una ya guardada) siempre gana.
+    let cancelled = false;
+    if (!hasStored && !isBot()) {
+      detectCountry().then((code) => {
+        if (cancelled || !code) return;
+        try {
+          if (localStorage.getItem("region")) return;
+          localStorage.setItem("region", code);
+          localStorage.setItem("regionSource", "auto");
+        } catch {}
+        setRegionState(code);
+        setLanguage(getLang(code));
+      });
     }
 
     const onStorage = (e: StorageEvent) => {
@@ -35,7 +54,10 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
     };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
   const setRegion = (code: string) => {
@@ -46,6 +68,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (typeof window !== "undefined") {
       try {
         localStorage.setItem("region", code);
+        localStorage.setItem("regionSource", "manual");
       } catch (error) {
         console.warn("Could not save to localStorage:", error);
       }

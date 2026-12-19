@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from './context/LocationContext';
 import { GROUP_ORDER, countriesByGroup } from './data/countries';
+import { detectCountry, isBot } from './lib/geo';
 
 export default function Home() {
   const { setRegion } = useLocation();
@@ -40,11 +41,33 @@ export default function Home() {
         try {
           localStorage.setItem('visitCount', visitCount.toString());
         } catch (e) {}
+
+        // Primera visita: si detectamos un país del sitio, entrar directo a /home/
+        // con ese país. Si no, queda el selector como siempre.
+        if (!region && !isBot()) {
+          detectCountry().then((code) => {
+            if (!code) return;
+            try {
+              const current = localStorage.getItem('region');
+              if (current && localStorage.getItem('regionSource') === 'manual') return;
+            } catch (e) {}
+            autoSelect(code);
+          });
+        }
       }
     } catch (error) {
       console.error('Error handling visit count:', error);
     }
   }, []);
+
+  const autoSelect = (code: string) => {
+    setIsLoading(true);
+    try {
+      localStorage.setItem('region', code);
+      localStorage.setItem('regionSource', 'auto');
+    } catch (e) {}
+    window.location.href = '/home/';
+  };
 
   const handleSelection = (code: string) => {
     setIsLoading(true);
