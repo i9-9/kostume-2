@@ -23,15 +23,11 @@ export interface MenuItemProps {
   links: string[];
 }
 
-const marqueeByLang: Record<string, string> = {
-  es: '15% OFF POR TRANSFERENCIA BANCARIA - HASTA 3 CUOTAS SIN INTERÉS · ',
-  en: 'WORLDWIDE SHIPPING · ',
-};
-
-// Promo solo para Argentina; el resto de los países sigue con el texto por idioma
+// Cuotas solo en Argentina; todos los demás países (también los de habla hispana) ven WORLDWIDE SHIPPING
 const marqueeByRegion: Record<string, string> = {
   ar: '6 CUOTAS SIN INTERÉS HASTA EL 31 DE DICIEMBRE - 15% OFF POR TRANSFERENCIA BANCARIA · ',
 };
+const marqueeWorld = 'WORLDWIDE SHIPPING · ';
 
 const Home: React.FC = () => {
   const { region, language } = useLocation();
@@ -46,7 +42,7 @@ const Home: React.FC = () => {
   }, []);
 
   const externalLink = getEshopBase(region);
-  const marqueeText = marqueeByRegion[region] ?? marqueeByLang[language] ?? marqueeByLang.en;
+  const marqueeText = marqueeByRegion[region] ?? marqueeWorld;
   const menu = language === 'es' ? menuItemsEs : menuItemsEn;
 
   const pageVariants = {
