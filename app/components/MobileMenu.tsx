@@ -10,7 +10,7 @@ import { GROUP_ORDER, countriesByGroup, countryByCode } from "../data/countries"
 // filas de 10px con filete, categorías de VER TODO siempre visibles en 2 columnas
 // y "PAÍS" como una fila más que despliega los países en 3 columnas.
 
-const LINE = "border-b-[0.5px] border-black/20";
+const LINE = "border-b-[0.5px] border-ink/20";
 const EASE = "cubic-bezier(0.16, 0.68, 0.43, 0.99)";
 
 const Arrow = () => (
@@ -45,14 +45,14 @@ const MobileMenu: React.FC<Props> = ({ open, menu, link, onNavigate }) => {
 
   return (
     <div
-      className={`fixed inset-0 z-20 overflow-y-auto bg-white transition-opacity duration-300 lg:hidden ${
+      className={`fixed inset-0 z-20 overflow-y-auto bg-paper transition-opacity duration-300 lg:hidden ${
         open ? "visible opacity-100" : "invisible pointer-events-none opacity-0"
       }`}
     >
       <style>{`@keyframes kmnav-in { from { opacity: 0; transform: translate3d(-8px,0,0); } to { opacity: 1; transform: none; } }`}</style>
       {/* 78px: la línea queda a la misma distancia del logo que la marquesina (≈22px arriba y abajo), como en el eshop */}
-      <nav className="min-h-full w-full pb-16 pt-[78px] text-black" aria-label="Menú principal">
-        <ul className={`mx-4 border-t-[0.5px] border-black/20`}>
+      <nav className="min-h-full w-full pb-16 pt-[78px] text-ink" aria-label="Menú principal">
+        <ul className={`mx-4 border-t-[0.5px] border-ink/20`}>
           {menu.map((item, index) => {
             const hasSub = item.subcategories && item.subcategories.length > 0;
             const rowDelay = 0.12 + index * 0.04;
@@ -61,7 +61,7 @@ const MobileMenu: React.FC<Props> = ({ open, menu, link, onNavigate }) => {
                 <Link
                   href={resolve(item.href)}
                   onClick={onNavigate}
-                  className="flex min-h-[52px] w-full items-center justify-between text-[10px] font-bold uppercase leading-[1.15] tracking-[0.04em]"
+                  className="flex min-h-[52px] w-full items-center justify-between text-nav font-bold uppercase leading-[1.15] tracking-[0.04em]"
                 >
                   {item.label}
                   <Arrow />
@@ -73,7 +73,7 @@ const MobileMenu: React.FC<Props> = ({ open, menu, link, onNavigate }) => {
                         <Link
                           href={`${resolve(item.href)}/${item.links[subIndex]}`}
                           onClick={onNavigate}
-                          className="block py-[7px] text-[10px] font-normal uppercase leading-[1.2] tracking-[0.02em] text-black/70 hover:text-black"
+                          className="block py-[7px] text-nav font-normal uppercase leading-[1.2] tracking-[0.02em] text-ink/70 hover:text-ink"
                         >
                           {sub}
                         </Link>
@@ -91,9 +91,9 @@ const MobileMenu: React.FC<Props> = ({ open, menu, link, onNavigate }) => {
             type="button"
             onClick={() => setCountryOpen((v) => !v)}
             aria-expanded={countryOpen}
-            className="flex min-h-[52px] w-full items-center justify-between text-[10px] font-bold uppercase leading-[1.15] tracking-[0.04em]"
+            className="flex min-h-[52px] w-full items-center justify-between text-nav font-bold uppercase leading-[1.15] tracking-[0.04em]"
           >
-            <span className="text-black/45">{current?.lang === "es" ? "País" : "Country"}</span>
+            <span className="text-ink/45">{current?.lang === "es" ? "País" : "Country"}</span>
             <span className="inline-flex items-center gap-1.5">
               {(current?.label ?? region).toUpperCase()}
               <svg
@@ -118,7 +118,7 @@ const MobileMenu: React.FC<Props> = ({ open, menu, link, onNavigate }) => {
           >
             {GROUP_ORDER.map((group) => (
               <div key={group}>
-                <div className="text-[8px] font-bold uppercase tracking-[0.08em] text-black/45">{group}</div>
+                <div className="text-micro font-bold uppercase tracking-[0.08em] text-ink/45">{group}</div>
                 <ul className="mt-2">
                   {(countriesByGroup[group] ?? []).map((c) => (
                     <li key={c.code}>
@@ -128,8 +128,8 @@ const MobileMenu: React.FC<Props> = ({ open, menu, link, onNavigate }) => {
                           setRegion(c.code);
                           setCountryOpen(false);
                         }}
-                        className={`block w-full py-[5px] text-left text-[10px] uppercase leading-[1.2] ${
-                          region === c.code ? "font-bold text-black" : "font-normal text-black/70"
+                        className={`block w-full py-[5px] text-left text-nav uppercase leading-[1.2] ${
+                          region === c.code ? "font-bold text-ink" : "font-normal text-ink/70"
                         }`}
                       >
                         {c.label}

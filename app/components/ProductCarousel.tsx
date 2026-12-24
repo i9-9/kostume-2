@@ -101,7 +101,7 @@ const ProductCarousel: React.FC = () => {
                 }}
                 draggable={false}
               >
-                <div className="relative aspect-[3/4] overflow-hidden bg-[#e5e5e5]">
+                <div className="relative aspect-[3/4] overflow-hidden bg-surface">
                   <Image
                     src={product.images.primary}
                     alt={isArgentina ? product.nameAR : product.nameUS}
@@ -125,7 +125,7 @@ const ProductCarousel: React.FC = () => {
                     />
                   )}
                 </div>
-                <p className="mt-2 text-xs font-bold text-black uppercase tracking-wide">
+                <p className="mt-2 text-xs font-bold text-ink uppercase tracking-wide">
                   {isArgentina ? product.nameAR : product.nameUS}
                 </p>
               </a>
@@ -137,7 +137,7 @@ const ProductCarousel: React.FC = () => {
         {canScrollLeft && (
           <button
             onClick={scrollLeft}
-            className="absolute left-0 top-0 bottom-0 w-16 z-10 flex items-center justify-center cursor-pointer bg-white/80 hover:bg-white transition-colors"
+            className="absolute left-0 top-0 bottom-0 w-16 z-10 flex items-center justify-center cursor-pointer bg-paper/80 hover:bg-paper transition-colors"
             aria-label="Scroll left"
           >
             <svg
@@ -145,7 +145,7 @@ const ProductCarousel: React.FC = () => {
               height="28"
               viewBox="0 0 24 24"
               fill="none"
-              className="text-black animate-pulse-subtle"
+              className="text-ink animate-pulse-subtle"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
@@ -163,7 +163,7 @@ const ProductCarousel: React.FC = () => {
         {canScrollRight && (
           <button
             onClick={scrollRight}
-            className="absolute right-0 top-0 bottom-0 w-16 z-10 flex items-center justify-center cursor-pointer bg-white/80 hover:bg-white transition-colors"
+            className="absolute right-0 top-0 bottom-0 w-16 z-10 flex items-center justify-center cursor-pointer bg-paper/80 hover:bg-paper transition-colors"
             aria-label="Scroll right"
           >
             <svg
@@ -171,7 +171,7 @@ const ProductCarousel: React.FC = () => {
               height="28"
               viewBox="0 0 24 24"
               fill="none"
-              className="text-black animate-pulse-subtle"
+              className="text-ink animate-pulse-subtle"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path

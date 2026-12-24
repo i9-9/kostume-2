@@ -105,7 +105,7 @@ export default function CountrySelectorSplash() {
 
   return (
     <motion.main
-      className="flex min-h-screen flex-col items-center justify-center px-8 py-16 bg-white"
+      className="flex min-h-screen flex-col items-center justify-center px-8 py-16 bg-paper"
       initial="hidden"
       animate="visible"
       exit="exit"
@@ -117,14 +117,14 @@ export default function CountrySelectorSplash() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-white z-50 flex items-center justify-center"
+            className="fixed inset-0 bg-paper z-50 flex items-center justify-center"
           >
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               className="text-center"
             >
-              <div className="text-sm font-bold tracking-widest text-black uppercase">
+              <div className="text-sm font-bold tracking-widest text-ink uppercase">
                 Loading...
               </div>
             </motion.div>
@@ -169,7 +169,7 @@ export default function CountrySelectorSplash() {
             if (!groupCountries) return null;
             return (
               <div key={group} className="flex flex-col items-center gap-y-2 min-w-[100px]">
-                <p className="text-[9px] font-bold tracking-widest text-black/40 uppercase mb-1">
+                <p className="text-[9px] font-bold tracking-widest text-ink/40 uppercase mb-1">
                   {group}
                 </p>
                 {groupCountries.map((country) => (
@@ -192,7 +192,7 @@ export default function CountrySelectorSplash() {
       </motion.div>
 
       <motion.footer
-        className="mt-16 text-center text-[8px] tracking-widest text-black/60 uppercase"
+        className="mt-16 text-center text-micro tracking-widest text-ink/60 uppercase"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.5 }}

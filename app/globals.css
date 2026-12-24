@@ -1,18 +1,60 @@
+@import './tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  font-family: 'HelveticaNeueLTPro', Helvetica, Arial, sans-serif;
+  font-family: var(--k-font);
 }
 
 @layer components {
   .link-location {
-    @apply uppercase text-black font-semibold hover:underline text-xs lg:text-sm;
+    @apply uppercase text-ink font-semibold hover:underline text-xs lg:text-sm;
   }
 
   .title {
-    @apply text-black font-extrabold text-4xl mb-2 mx-2 md:text-5xl lg:text-7xl;
+    @apply text-ink font-extrabold text-4xl mb-2 mx-2 md:text-5xl lg:text-7xl;
+  }
+
+  /* Botones y campos: mismo sistema que el eshop.
+     Guía: docs/SISTEMA-DE-DISENO.md en el repo kostume-tn. */
+  .btn {
+    @apply inline-flex items-center justify-center flex-shrink-0 border border-solid uppercase transition-colors;
+    height: var(--k-control-h);
+    padding: 0 24px;
+    font-size: var(--k-label-size);
+    font-weight: var(--k-label-weight);
+    letter-spacing: var(--k-label-tracking);
+    transition-duration: var(--k-duration);
+  }
+  .btn:focus-visible {
+    outline: var(--k-focus-w) solid currentColor;
+    outline-offset: 2px;
+  }
+  .btn:disabled {
+    @apply bg-disabled-bg border-disabled-bg text-disabled-fg;
+  }
+  .btn-primary {
+    @apply bg-ink border-ink text-paper hover:bg-paper hover:text-ink focus-visible:outline-ink;
+  }
+  /* Principal sobre un fondo oscuro (popup) */
+  .btn-inverse {
+    @apply bg-paper border-paper text-ink hover:bg-ink hover:text-paper focus-visible:outline-paper;
+  }
+  .btn-icon {
+    width: var(--k-control-h);
+    padding: 0;
+  }
+  .field {
+    @apply w-full bg-surface text-ink border-0 border-b border-solid border-line rounded-none px-3 placeholder:text-muted;
+    height: var(--k-control-h);
+  }
+  .field:focus-visible {
+    @apply outline-ink;
+    outline-style: solid;
+    outline-width: var(--k-focus-w);
+    outline-offset: -2px;
   }
 }
 
@@ -32,22 +74,8 @@
 }
 
 .text-title {
-  font-family: 'HelveticaNeue', sans-serif;
+  font-family: var(--k-font);
   font-weight: bold;
-}
-
-@font-face {
-  font-family: 'Helvetica Neue Condensed Bold';
-  src: url('/fonts/HelveticaNeue-CondensedBold.otf') format('opentype');
-  font-weight: bold;
-  font-style: normal;
-  font-display: swap;
-}
-
-.condensed-bold {
-  font-family: 'Helvetica Neue Condensed Bold', 'HelveticaNeue', Helvetica, Arial, sans-serif;
-  font-weight: bold;
-  letter-spacing: 0.01em;
 }
 
 /* Hide scrollbar for carousel */

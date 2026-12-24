@@ -112,7 +112,7 @@ export default function RootLayout({
           <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         )}
       </head>
-      <body className='min-h-screen bg-white text-black'>
+      <body className='min-h-screen bg-paper text-ink'>
         <Providers>
           {children}
         </Providers>

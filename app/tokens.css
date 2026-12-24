@@ -1,0 +1,50 @@
+/* Sale de design/tokens.json del repo kostume-tn, con scripts/tokens.py: no editar acá. */
+:root {
+	/* Color: canales RGB, para que Tailwind pueda aplicarles transparencia */
+	--k-ink: 0 0 0; /* #000000 · texto, botones, bordes fuertes */
+	--k-paper: 248 248 248; /* #f8f8f8 · fondo del sitio */
+	--k-raised: 255 255 255; /* #ffffff · panel del carrito, video */
+	--k-surface: 232 232 232; /* #e8e8e8 · campos, cajas */
+	--k-line: 213 213 213; /* #d5d5d5 · filetes */
+	--k-muted: 119 119 119; /* #777777 · texto secundario */
+	--k-disabled-bg: 187 187 187; /* #bbbbbb · botón deshabilitado */
+	--k-disabled-fg: 85 85 85; /* #555555 · texto del botón deshabilitado */
+	--k-invert: invert(1); /* para el logo, que está dibujado en blanco */
+
+	/* Letra */
+	--k-font: "HelveticaNeueLTPro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--k-text-legal: 7px;
+	--k-text-micro: 8px;
+	--k-text-nav: 10px;
+	--k-text-base: 12px;
+	--k-text-lead: 16px;
+	--k-text-title: clamp(20px, 2.6vw, 38px);
+
+	/* Controles (botones y campos) */
+	--k-control-h: 44px;
+	--k-control-h-sm: 32px;
+	--k-control-icon: 20px;
+	--k-control-icon-sm: 12px;
+	--k-border-w: 1px;
+	--k-focus-w: 2px;
+
+	/* Texto de botones y rótulos */
+	--k-label-size: 12px;
+	--k-label-weight: 700;
+	--k-label-tracking: 0.12em;
+
+	/* Espacios */
+	--k-space-1: 4px;
+	--k-space-2: 8px;
+	--k-space-3: 12px;
+	--k-space-4: 16px;
+	--k-space-6: 24px;
+	--k-space-8: 32px;
+	--k-space-12: 48px;
+	--k-space-16: 64px;
+
+	/* Animación */
+	--k-duration: 0.2s;
+	--k-duration-panel: 0.4s;
+	--k-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}

@@ -78,7 +78,7 @@ const Home: React.FC = () => {
         }}
       />
       <motion.div 
-        className='max-w-full min-h-screen overflow-x-hidden bg-white'
+        className='max-w-full min-h-screen overflow-x-hidden bg-paper'
         variants={pageVariants}
         initial="initial"
         animate="animate"

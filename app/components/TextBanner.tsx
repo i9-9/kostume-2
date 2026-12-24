@@ -14,8 +14,8 @@ interface TextBannerProps {
 
 const TextBanner: React.FC<TextBannerProps> = ({
   text,
-  backgroundColor = "bg-[#f5f5f5]",
-  textColor = "text-black",
+  backgroundColor = "bg-surface",
+  textColor = "text-ink",
   padding = "py-12",
   className = "",
 }) => {

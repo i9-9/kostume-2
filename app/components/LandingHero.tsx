@@ -46,7 +46,7 @@ const LandingHero = () => {
         />
       </a>
 
-      <h1 className="bg-white text-center text-xs font-bold text-black py-4">
+      <h1 className="bg-paper text-center text-xs font-bold text-ink py-4">
         Original ready-to-wear designed in Buenos Aires. Made in Argentina
       </h1>
 

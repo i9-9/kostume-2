@@ -14,7 +14,7 @@ const PromotionsMarquee: React.FC<MarqueeProps> = ({ marqueeText }) => {
 
   return (
     <Marquee
-      className="w-full bg-white text-[7px] text-black h-fit uppercase pt-[4.5px] pb-[3.5px] border-b-[0.5px] border-b-black/20"
+      className="w-full bg-paper text-legal text-ink h-fit uppercase pt-[4.5px] pb-[3.5px] border-b-[0.5px] border-b-ink/20"
       speed={50}
       gradient={false}
       pauseOnHover={true}

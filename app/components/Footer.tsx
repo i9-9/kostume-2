@@ -28,7 +28,7 @@ export const SectionExtraBlock = ({ extra }: { extra: SectionExtra }) => (
     <p className="font-bold uppercase">
       {extra.lines.map((line, i) => <span key={i} className="block">{line}</span>)}
     </p>
-    <a href={extra.link.href} className="underline normal-case hover:text-gray-400 transition-colors duration-300">
+    <a href={extra.link.href} className="underline normal-case hover:text-muted transition-colors duration-300">
       {extra.link.text}
     </a>
   </div>
@@ -85,7 +85,7 @@ const Footer = ({ region = 'ar', language = 'es' }: FooterProps) => {
       variants={containerVariants}
     >
       <motion.div
-        className="absolute top-0 left-0 right-0 h-[0.5px] bg-black/20"
+        className="absolute top-0 left-0 right-0 h-[0.5px] bg-ink/20"
         variants={{
           hidden: { width: 0 },
           visible: {
@@ -165,7 +165,7 @@ const Footer = ({ region = 'ar', language = 'es' }: FooterProps) => {
         </div>
       </div>
       <motion.div 
-        className='py-5 text-center text-[8px] relative'
+        className='py-5 text-center text-micro relative'
         variants={{
           hidden: { opacity: 0 },
           visible: { 
@@ -178,7 +178,7 @@ const Footer = ({ region = 'ar', language = 'es' }: FooterProps) => {
         }}
       >
         <motion.div
-          className="absolute top-0 left-0 right-0 h-[0.5px] bg-black/20 hidden lg:block"
+          className="absolute top-0 left-0 right-0 h-[0.5px] bg-ink/20 hidden lg:block"
           variants={{
             hidden: { width: 0 },
             visible: {
@@ -223,7 +223,7 @@ const Section: React.FC<SectionProps & { index: number }> = ({ title, links, ext
         >
           <Link 
             href={link.href}
-            className="hover:text-gray-400 transition-colors duration-300"
+            className="hover:text-muted transition-colors duration-300"
           >
             {link.text}
           </Link>

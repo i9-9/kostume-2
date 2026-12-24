@@ -34,7 +34,7 @@ const LocationToggle: React.FC<{ className?: string }> = ({ className = "" }) =>
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
       <button
-        className="font-bold text-black py-1 cursor-pointer hover:text-gray-500 transition-colors duration-200 whitespace-nowrap"
+        className="font-bold text-ink py-1 cursor-pointer hover:text-muted transition-colors duration-200 whitespace-nowrap"
         style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
         onClick={() => setOpen((v) => !v)}
         type="button"
@@ -61,7 +61,7 @@ const LocationToggle: React.FC<{ className?: string }> = ({ className = "" }) =>
             exit={{ opacity: 0, y: -6, scaleY: 0.95 }}
             transition={{ duration: 0.18, ease: [0.25, 0.1, 0.25, 1.0] }}
             style={{ transformOrigin: "top center" }}
-            className="absolute right-0 top-full mt-2 bg-white border border-black/15 shadow-lg z-50 min-w-[180px] py-3 px-4"
+            className="absolute right-0 top-full mt-2 bg-paper border border-ink/15 shadow-lg z-50 min-w-[180px] py-3 px-4"
             role="listbox"
           >
             {GROUP_ORDER.map((group) => {
@@ -69,7 +69,7 @@ const LocationToggle: React.FC<{ className?: string }> = ({ className = "" }) =>
               if (!groupCountries) return null;
               return (
                 <div key={group} className="mb-3 last:mb-0">
-                  <p className="text-[8px] font-bold tracking-widest text-black/40 uppercase mb-1.5">
+                  <p className="text-micro font-bold tracking-widest text-ink/40 uppercase mb-1.5">
                     {group}
                   </p>
                   {groupCountries.map((country) => (
@@ -78,10 +78,10 @@ const LocationToggle: React.FC<{ className?: string }> = ({ className = "" }) =>
                       role="option"
                       aria-selected={region === country.code}
                       onClick={() => handleSelect(country.code)}
-                      className={`block w-full text-left text-[10px] py-1 font-bold tracking-wider uppercase transition-colors duration-150 ${
+                      className={`block w-full text-left text-nav py-1 font-bold tracking-wider uppercase transition-colors duration-150 ${
                         region === country.code
-                          ? "text-black"
-                          : "text-gray-400 hover:text-black"
+                          ? "text-ink"
+                          : "text-muted hover:text-ink"
                       }`}
                       type="button"
                     >
@@ -178,7 +178,7 @@ const Header: React.FC = () => {
   };
 
   return (
-    <div className="relative z-50 flex h-fit max-w-full items-center justify-between bg-white px-4 py-5 font-semibold text-extraxs duration-300 ease-in lg:py-2">
+    <div className="relative z-50 flex h-fit max-w-full items-center justify-between bg-paper px-4 py-5 font-semibold text-extraxs duration-300 ease-in lg:py-2">
       <div className="flex lg:hidden items-center justify-between w-full relative">
         <motion.div 
           onClick={() => setNav(!nav)}
@@ -187,7 +187,7 @@ const Header: React.FC = () => {
         >
           <div className="w-5 h-5 relative">
             <motion.div
-              className="w-full h-[0.5px] bg-black absolute"
+              className="w-full h-[0.5px] bg-ink absolute"
               animate={{
                 top: nav ? "50%" : "30%",
                 rotate: nav ? 45 : 0,
@@ -196,7 +196,7 @@ const Header: React.FC = () => {
               transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1.0] }}
             />
             <motion.div
-              className="w-full h-[0.5px] bg-black absolute"
+              className="w-full h-[0.5px] bg-ink absolute"
               animate={{
                 top: nav ? "50%" : "70%",
                 rotate: nav ? -45 : 0,
@@ -214,7 +214,7 @@ const Header: React.FC = () => {
               width={125}
               height={30}
               alt="KOSTÜME — Inicio"
-              className="py-2 invert"
+              className="py-2 [filter:var(--k-invert)]"
             />
           </Link>
         </div>
@@ -230,7 +230,7 @@ const Header: React.FC = () => {
               width={125}
               height={30}
               alt="KOSTÜME — Inicio"
-              className="py-2 invert"
+              className="py-2 [filter:var(--k-invert)]"
             />
           </Link>
         </div>
@@ -274,7 +274,7 @@ const Header: React.FC = () => {
                   }
                 }
               }}
-              className={`group relative px-4 py-2 font-bold hover:text-[#999999] ${item.label === "TEMPORARY REDIRECT" ? "text-[#0afd02]" : ""}`}
+              className={`group relative px-4 py-2 font-bold hover:text-muted ${item.label === "TEMPORARY REDIRECT" ? "text-[#0afd02]" : ""}`}
               style={item.label === "TEMPORARY REDIRECT" ? { color: "#0afd02" } : {}}
             >
               <Link href={`${link}/${item.href}`} className="relative z-[1] block">
@@ -282,12 +282,12 @@ const Header: React.FC = () => {
               </Link>
               {hasSubmenu && (
                 <div className="invisible absolute left-0 top-full z-[60] min-w-[160px] pt-2 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                  <ul className="flex flex-col space-y-2 border border-black/20 bg-white p-4 text-[10px] font-normal shadow-lg">
+                  <ul className="flex flex-col space-y-2 border border-ink/20 bg-paper p-4 text-nav font-normal shadow-lg">
                     {item.subcategories.map((sub: string, subIndex: number) => (
                       <li key={sub}>
                         <Link
                           href={`${link}/${item.href}/${item.links[subIndex]}`}
-                          className="block text-left text-black hover:underline"
+                          className="block text-left text-ink hover:underline"
                         >
                           {sub}
                         </Link>

@@ -40,7 +40,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-8 py-16 bg-white">
+    <main className="flex min-h-screen flex-col items-center justify-center px-8 py-16 bg-paper">
       <div className="flex flex-col md:flex-row justify-center items-center text-title">
         <h1 className="title flex flex-col md:flex-row items-center">
           <span className="title">THIS</span>
