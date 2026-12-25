@@ -38,10 +38,6 @@
   .btn-primary {
     @apply bg-ink border-ink text-paper hover:bg-paper hover:text-ink focus-visible:outline-ink;
   }
-  /* Principal sobre un fondo oscuro (popup) */
-  .btn-inverse {
-    @apply bg-paper border-paper text-ink hover:bg-ink hover:text-paper focus-visible:outline-paper;
-  }
   .btn-icon {
     width: var(--k-control-h);
     padding: 0;
