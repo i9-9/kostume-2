@@ -2,7 +2,7 @@
 :root {
 	/* Color: canales RGB, para que Tailwind pueda aplicarles transparencia */
 	--k-ink: 0 0 0; /* #000000 · texto, botones, bordes fuertes */
-	--k-paper: 248 248 248; /* #f8f8f8 · fondo del sitio */
+	--k-paper: 255 255 255; /* #ffffff · fondo de la landing: blanco, para que las fotos recortadas se peguen al fondo */
 	--k-raised: 255 255 255; /* #ffffff · panel del carrito, video */
 	--k-surface: 232 232 232; /* #e8e8e8 · campos, cajas */
 	--k-line: 213 213 213; /* #d5d5d5 · filetes */
