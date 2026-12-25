@@ -43,12 +43,39 @@ jobs:
       - name: Build (out/)
         run: npm run build
 
+      - name: Revisar credenciales
+        env:
+          RAW_USER: ${{ secrets.LANDING_FTP_USER }}
+          RAW_PASS: ${{ secrets.LANDING_FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, secrets
+          def clean(v):
+              v = (v or '').strip()
+              if len(v) >= 2 and v[0] == v[-1] and v[0] in '"\'':
+                  v = v[1:-1]
+              return v
+          out = []
+          for label, var, dest in (('Usuario', 'RAW_USER', 'FTP_U'), ('Clave', 'RAW_PASS', 'FTP_P')):
+              raw = os.environ.get(var, '')
+              c = clean(raw)
+              notas = []
+              if raw != raw.strip(): notas.append('tenía espacios o saltos de línea en los bordes (se sacaron)')
+              if raw.strip() != c: notas.append('tenía comillas alrededor (se sacaron)')
+              print(f"{label}: {len(c)} caracteres" + (f" — {'; '.join(notas)}" if notas else ''))
+              if c: print(f"::add-mask::{c}")
+              d = 'EOF_' + secrets.token_hex(8)
+              out.append(f"{dest}<<{d}\n{c}\n{d}\n")
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write(''.join(out))
+          PY
+
       - name: Subir por FTP solo lo que cambió
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: kostumeweb.net
-          username: ${{ secrets.LANDING_FTP_USER }}
-          password: ${{ secrets.LANDING_FTP_PASSWORD }}
+          username: ${{ env.FTP_U }}
+          password: ${{ env.FTP_P }}
           protocol: ftp
           local-dir: ./out/
           server-dir: public_html/
